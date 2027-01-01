@@ -1,0 +1,21 @@
+# HomeServices Apache Configuration
+Options -Indexes
+
+# Protect sensitive SQL, docs, config, and dotfiles
+<FilesMatch "(?i)^(schema\.sql|locations_seed\.sql|README\.md|\.env|\.git|\.htaccess)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes|database/.*\.sql)/ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Enable UTF-8 encoding default
+AddDefaultCharset UTF-8
